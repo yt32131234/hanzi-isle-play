@@ -49,7 +49,7 @@ python -m http.server 8080
 
 - 原创代码、文字、34 幅 SVG、界面与生成的音频：MIT，见 `LICENSE`。
 - Fluent Emoji（MIT）、Hanzi Writer（MIT）、hanzi-writer-data（Arphic Public License）及字体（SIL OFL 1.1）的完整许可与版权信息见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 `licenses/`。
-- 字体包括 Andika（SIL International）、Fredoka、Noto Sans SC（Adobe）、ZCOOL KuaiLe；字体文件在 `assets/fonts/`。
+- 字体包括 Sprout Pinyin（由 Andika 子集改名，SIL International）、Fredoka、Noto Sans SC（Adobe）、ZCOOL KuaiLe；运行时文件为 WOFF2 子集，放在 `assets/fonts/`。
 
 ---
 

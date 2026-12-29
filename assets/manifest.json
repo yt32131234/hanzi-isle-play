@@ -3602,6 +3602,16 @@
       }
     },
     {
+      "path": "cover.webp",
+      "kind": "ui",
+      "source": {
+        "kind": "code",
+        "author": "yt32131234",
+        "license": "MIT",
+        "tool": "ga pack"
+      }
+    },
+    {
       "path": "favicon.svg",
       "kind": "ui",
       "source": {
@@ -3613,31 +3623,7 @@
       }
     },
     {
-      "path": "fonts/Andika-Bold.ttf",
-      "kind": "font",
-      "source": {
-        "kind": "reuse",
-        "url": "https://github.com/google/fonts/tree/main/ofl/andika",
-        "author": "SIL International",
-        "license": "OFL-1.1",
-        "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/andika/Andika-Bold.ttf",
-        "sha256": "4361126189a2d0e0da66999352db58aaf1b4ca940faf8a8239d725f8303d890d"
-      }
-    },
-    {
-      "path": "fonts/Andika-Regular.ttf",
-      "kind": "font",
-      "source": {
-        "kind": "reuse",
-        "url": "https://github.com/google/fonts/tree/main/ofl/andika",
-        "author": "SIL International",
-        "license": "OFL-1.1",
-        "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/andika/Andika-Regular.ttf",
-        "sha256": "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515"
-      }
-    },
-    {
-      "path": "fonts/Fredoka-wght.ttf",
+      "path": "fonts/Fredoka-wght.woff2",
       "kind": "font",
       "source": {
         "kind": "reuse",
@@ -3645,11 +3631,11 @@
         "author": "The Fredoka Project Authors",
         "license": "OFL-1.1",
         "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/fredoka/Fredoka%5Bwdth,wght%5D.ttf",
-        "sha256": "2ba02e68b152868aef9ba28e24b3648c7d457fe6f25c761f2c2c53fb61a73fc8"
+        "sha256": "fb28a6697b92d2e8422742e0ff430aedb043ccc6c76148e518e8c6a33687e437"
       }
     },
     {
-      "path": "fonts/NotoSansSC-wght.ttf",
+      "path": "fonts/NotoSansSC-wght.woff2",
       "kind": "font",
       "source": {
         "kind": "reuse",
@@ -3657,11 +3643,35 @@
         "author": "Adobe",
         "license": "OFL-1.1",
         "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
-        "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+        "sha256": "aef8dd85eacc7d93bf9bc4670ebfe4670c9ae3a6a8afc8c49b2af6bcbb87c16d"
       }
     },
     {
-      "path": "fonts/ZCOOLKuaiLe-Regular.ttf",
+      "path": "fonts/SproutPinyin-Bold.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://github.com/google/fonts/tree/main/ofl/andika",
+        "author": "SIL International",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/andika/Andika-Bold.ttf",
+        "sha256": "f715d87847d23eb31b5feeb84e7e4f9472d642befbcf56e876710a88acb5b965"
+      }
+    },
+    {
+      "path": "fonts/SproutPinyin-Regular.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://github.com/google/fonts/tree/main/ofl/andika",
+        "author": "SIL International",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/andika/Andika-Regular.ttf",
+        "sha256": "e9c55088c2a741ccc6b320ad9fe7d490bc40237b906c8601b82b10f274f56145"
+      }
+    },
+    {
+      "path": "fonts/ZCOOLKuaiLe-Regular.woff2",
       "kind": "font",
       "source": {
         "kind": "reuse",
@@ -3669,7 +3679,7 @@
         "author": "The ZCOOL KuaiLe Project Authors",
         "license": "OFL-1.1",
         "downloadUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
-        "sha256": "812a6fc1fe54b6d73a419245c32dfeba8aa33104d5be90d1cf6af082007cb71d"
+        "sha256": "8a89dc155775bdf2269ba6b9be3fb5092796fe1c296b0ae8c14e8fffd60f8a0f"
       }
     },
     {
@@ -5552,16 +5562,6 @@
         "license": "MIT",
         "tool": "Original SVG illustration from .ga-tmp/hanzi-tools/make-custom-svg.py",
         "sha256": "712a472b10ff7d9b941c57ba7fa13d98f5191da9425707dec82789a8ee48836f"
-      }
-    },
-    {
-      "path": "cover.webp",
-      "kind": "ui",
-      "source": {
-        "kind": "code",
-        "author": "yt32131234",
-        "license": "MIT",
-        "tool": "ga pack"
       }
     }
   ]

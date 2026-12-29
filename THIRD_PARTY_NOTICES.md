@@ -52,15 +52,22 @@ full license texts and copyright lines are in `licenses/`.
 
 | File | Family | Copyright holder | License text |
 | --- | --- | --- | --- |
-| `assets/fonts/Andika-Regular.ttf`, `Andika-Bold.ttf` | Andika | SIL International | `Andika-OFL.txt` |
-| `assets/fonts/Fredoka-wght.ttf` | Fredoka | The Fredoka Project Authors | `Fredoka-OFL.txt` |
-| `assets/fonts/NotoSansSC-wght.ttf` | Noto Sans SC | Adobe | `NotoSansSC-OFL.txt` |
-| `assets/fonts/ZCOOLKuaiLe-Regular.ttf` | ZCOOL KuaiLe | The ZCOOL KuaiLe Project Authors | `ZCOOLKuaiLe-OFL.txt` |
+| `assets/fonts/SproutPinyin-Regular.woff2`, `SproutPinyin-Bold.woff2` | Sprout Pinyin (renamed subset of Andika) | SIL International | `Andika-OFL.txt` |
+| `assets/fonts/Fredoka-wght.woff2` | Fredoka | The Fredoka Project Authors | `Fredoka-OFL.txt` |
+| `assets/fonts/NotoSansSC-wght.woff2` | Noto Sans SC | Adobe | `NotoSansSC-OFL.txt` |
+| `assets/fonts/ZCOOLKuaiLe-Regular.woff2` | ZCOOL KuaiLe | The ZCOOL KuaiLe Project Authors | `ZCOOLKuaiLe-OFL.txt` |
 
 Sources: the Google Fonts repository at
 <https://github.com/google/fonts> (paths and digests in
 `assets/manifest.json`). The fonts are not sold separately and are used
 only as embedded/display typefaces in this game.
+
+All five runtime font files are glyph subsets converted to WOFF2 to keep the
+browser build small. The Andika subset was renamed to "Sprout Pinyin" in its
+internal font names, CSS and file name, as required by the "Andika" and "SIL"
+Reserved Font Names; it is a modified subset, not the original Andika font.
+The other subsets retain their original names and are not the original,
+unmodified font files.
 
 ## 6. Speech audio (300 WAV clips)
 

@@ -2,35 +2,35 @@
 
 @font-face {
   font-family: 'Noto Sans SC';
-  src: url('assets/fonts/NotoSansSC-wght.ttf') format('truetype');
+  src: url('assets/fonts/NotoSansSC-wght.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'ZCOOL KuaiLe';
-  src: url('assets/fonts/ZCOOLKuaiLe-Regular.ttf') format('truetype');
+  src: url('assets/fonts/ZCOOLKuaiLe-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Andika';
-  src: url('assets/fonts/Andika-Regular.ttf') format('truetype');
+  font-family: 'Sprout Pinyin';
+  src: url('assets/fonts/SproutPinyin-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Andika';
-  src: url('assets/fonts/Andika-Bold.ttf') format('truetype');
+  font-family: 'Sprout Pinyin';
+  src: url('assets/fonts/SproutPinyin-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Fredoka';
-  src: url('assets/fonts/Fredoka-wght.ttf') format('truetype');
+  src: url('assets/fonts/Fredoka-wght.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
@@ -51,10 +51,10 @@
   --card: #fffdf7;
   --line: rgba(23, 63, 42, .11);
   --shadow: 0 20px 46px rgba(45, 73, 50, .10), 0 3px 9px rgba(45, 73, 50, .06);
-  --font-body: 'Noto Sans SC', 'Andika', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'Sprout Pinyin', 'Segoe UI', 'Microsoft YaHei', sans-serif;
   --font-display: 'ZCOOL KuaiLe', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-  --font-pinyin: 'Andika', 'Noto Sans SC', 'Segoe UI', sans-serif;
-  --font-en: 'Fredoka', 'Andika', 'Segoe UI', sans-serif;
+  --font-pinyin: 'Sprout Pinyin', 'Noto Sans SC', 'Segoe UI', sans-serif;
+  --font-en: 'Fredoka', 'Sprout Pinyin', 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; }
