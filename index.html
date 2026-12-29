@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ea">
+  <meta name="description" content="字芽岛：和墨点一起，听一听、找一找、看笔顺、写汉字。给 2–6 岁孩子的中文启蒙小游戏。">
+  <title>字芽岛 · 和墨点一起认汉字</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="sky-decor" aria-hidden="true">
+      <span class="sun-glow"></span>
+      <span class="cloud cloud-a"></span>
+      <span class="cloud cloud-b"></span>
+      <span class="hill hill-a"></span>
+      <span class="hill hill-b"></span>
+      <span class="hill hill-c"></span>
+    </div>
+
+    <header class="app-header">
+      <button id="brandHomeBtn" class="brand" type="button" aria-label="字芽岛首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 48" role="presentation">
+            <path d="M20 45V20" fill="none" stroke="#2c7a52" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M20 27C9 27 4 19 4 10c10 0 16 6 16 17Z" fill="#6fbf7d"/>
+            <path d="M20 20C31 20 36 12 36 3 26 3 20 9 20 20Z" fill="#95d38d"/>
+            <path d="M20 27c-1-8-4-12-9-15M20 20c1-6 4-10 9-13" fill="none" stroke="#2c7a52" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name" data-i18n="brand.name">字芽岛</span>
+          <span class="brand-sub">HANZI ISLE</span>
+        </span>
+      </button>
+      <div class="header-actions">
+        <button id="soundBtn" class="pill pill-sound" type="button" aria-pressed="true" aria-label="声音开关">
+          <span class="sound-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="wave w1" d="M16 8c1.3 1.1 1.3 6.9 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="wave w2" d="M19 5.5c3 3 3 10 0 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="mute-slash" d="M5 5l14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span id="soundLabel">声音开</span>
+        </button>
+        <button id="langBtn" class="pill pill-lang" type="button" aria-label="切换语言">EN</button>
+      </div>
+    </header>
+
+    <main id="appMain" class="app-main">
+      <!-- ───────── 首页 ───────── -->
+      <section id="homeScreen" class="screen screen-home" data-screen="home">
+        <div class="home-copy">
+          <p class="eyebrow" data-i18n="home.eyebrow">给 2–6 岁的中文启蒙小游戏</p>
+          <h1 class="home-title">
+            <span class="home-title-zh" data-i18n="brand.name">字芽岛</span>
+            <span class="home-title-en">HANZI ISLE</span>
+          </h1>
+          <p class="home-subtitle" data-i18n="home.subtitle">和墨点一起，种出会读字的小岛。</p>
+
+          <p class="edition-label" data-i18n="home.editionHelp">先选一个版本，随时可以切换</p>
+          <div class="edition-picker" role="group" aria-label="选择版本">
+            <button id="editionStarter" class="edition-card edition-starter" type="button" aria-pressed="true">
+              <span class="edition-art" aria-hidden="true">
+                <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="#e3f4ea"/><path d="M36 50V30" stroke="#2c7a52" stroke-width="3.2" stroke-linecap="round"/><path d="M36 36c-10 0-15-6-15-15 10 0 15 6 15 15Z" fill="#7bc889"/><path d="M36 31c10 0 15-6 15-15-10 0-15 6-15 15Z" fill="#a7dc9d"/></svg>
+              </span>
+              <span class="edition-copy">
+                <strong data-i18n="edition.starter.title">15 字 · 启蒙版</strong>
+                <small data-i18n="edition.starter.note">3 座小岛，每岛 5 字</small>
+              </span>
+              <span class="edition-progress" id="homeProgressStarter">0 / 15</span>
+            </button>
+            <button id="editionFull" class="edition-card edition-full" type="button" aria-pressed="false">
+              <span class="edition-art" aria-hidden="true">
+                <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="#fff1cd"/><path d="M14 47c8-9 14-9 22-2s14 7 22-2v13H14Z" fill="#f3c86f"/><path d="M22 31c3-8 10-12 19-12 7 0 12 3 16 9-6 1-10 4-12 10-8-4-15-4-23-7Z" fill="#8ecb93"/><circle cx="49" cy="22" r="5" fill="#f6a65a"/></svg>
+              </span>
+              <span class="edition-copy">
+                <strong data-i18n="edition.full.title">150 字 · 完整版</strong>
+                <small data-i18n="edition.full.note">15 座小岛，每岛 10 字</small>
+              </span>
+              <span class="edition-progress" id="homeProgressFull">0 / 150</span>
+            </button>
+          </div>
+          <p class="edition-selection" id="editionSelection" aria-live="polite"></p>
+
+          <div class="home-actions">
+            <button id="startBtn" class="btn btn-primary btn-xl btn-arrow" type="button"><span data-i18n="home.start">开始探索</span></button>
+            <button id="collectionBtn" class="btn btn-ghost btn-xl" type="button" data-i18n="home.collection">我的字芽</button>
+          </div>
+          <p class="home-note" data-i18n="home.note">听一听 · 找一找 · 看笔顺 · 写一写</p>
+        </div>
+        <div class="home-art" aria-hidden="true">
+          <div class="mascot-wrap" id="homeMascot"></div>
+          <div class="floating-card card-a"><img src="assets/images/001.svg" alt=""><span>天</span></div>
+          <div class="floating-card card-b"><img src="assets/images/003.webp" alt=""><span>人</span></div>
+          <div class="floating-card card-c"><img src="assets/images/004.webp" alt=""><span>山</span></div>
+          <span class="leaf leaf-a"></span><span class="leaf leaf-b"></span><span class="leaf leaf-c"></span>
+        </div>
+      </section>
+
+      <!-- ───────── 地图 ───────── -->
+      <section id="mapScreen" class="screen screen-map" data-screen="map" hidden>
+        <div class="map-head">
+          <div class="map-head-side map-head-left">
+            <button id="homeBtn" class="btn btn-back" type="button"><span aria-hidden="true">←</span> <span data-i18n="map.home">回到首页</span></button>
+          </div>
+          <div class="map-heading">
+            <p class="eyebrow" data-i18n="map.eyebrow">字芽岛地图</p>
+            <h2 id="mapTitle" data-i18n="map.title">选择一座小岛</h2>
+            <p id="mapProgress" class="map-progress">已认识 0 / 15 个字</p>
+          </div>
+          <div class="map-head-side map-head-right">
+            <button id="changeEditionBtn" class="btn btn-ghost btn-compact" type="button">切换完整版</button>
+          </div>
+        </div>
+        <div class="map-banner">
+          <img src="assets/images/003.webp" alt="" class="map-banner-img">
+          <div>
+            <p class="map-banner-title" id="mapEditionTitle">启蒙版 · 3 座小岛</p>
+            <p class="map-banner-note" data-i18n="map.hint">每一座小岛，都住着会讲故事的字。</p>
+          </div>
+        </div>
+        <div id="islandGrid" class="island-grid"></div>
+        <div id="mapEmptyNote" class="map-empty-note" data-i18n="map.hint">每一座小岛，都住着会讲故事的字。</div>
+      </section>
+
+      <!-- ───────── 小岛 ───────── -->
+      <section id="islandScreen" class="screen screen-island" data-screen="island" hidden>
+        <div class="island-top">
+          <button id="backMapBtn" class="btn btn-back" type="button"><span aria-hidden="true">←</span> <span data-i18n="island.backMap">回到地图</span></button>
+          <button id="recommendedBtn" class="btn btn-primary btn-compact" type="button">和墨点一起学</button>
+        </div>
+        <div class="island-hero" id="islandHero">
+          <div class="island-hero-copy">
+            <p class="eyebrow" id="islandEyebrow"></p>
+            <h2 id="islandTitle"></h2>
+            <p id="islandNote" class="island-note"></p>
+          </div>
+          <div class="mascot-wrap island-mascot" id="islandMascot" aria-hidden="true"></div>
+        </div>
+        <div class="island-progress-row">
+          <div class="island-progress-head">
+            <p id="islandPrompt" class="island-prompt">选一颗种子吧</p>
+            <p id="islandProgressText" class="island-progress-text">已种下 0 / 10 颗字芽</p>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div id="islandProgressBar" class="progress-fill"></div></div>
+        </div>
+        <div id="charGrid" class="char-grid"></div>
+      </section>
+
+      <!-- ───────── 学习 ───────── -->
+      <section id="lessonScreen" class="screen screen-lesson" data-screen="lesson" hidden>
+        <div class="lesson-top">
+          <button id="lessonBackBtn" class="btn btn-back" type="button"><span aria-hidden="true">←</span> <span data-i18n="lesson.back">回到小岛</span></button>
+          <div class="lesson-steps" id="lessonSteps" aria-label="学习步骤">
+            <span class="lesson-step" data-step="learn"><i>1</i><span data-i18n="steps.1">认识</span></span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="lesson-step" data-step="quiz"><i>2</i><span data-i18n="steps.2">找一找</span></span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="lesson-step" data-step="trace"><i>3</i><span data-i18n="steps.3">看笔顺</span></span>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="lesson-step" data-step="practice"><i>4</i><span data-i18n="steps.4">写一写</span></span>
+          </div>
+          <div class="lesson-top-spacer" aria-hidden="true"></div>
+        </div>
+
+        <div class="lesson-shell">
+          <!-- 认识 -->
+          <section id="learnPanel" class="lesson-panel panel-learn" hidden>
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow" data-i18n="learn.kicker">认识新字</p>
+                <h2 id="learnTitle" data-i18n="learn.title">看一看，听一听</h2>
+              </div>
+              <button id="replayAudioBtn" class="btn btn-listen" type="button">
+                <span class="btn-icon" aria-hidden="true">♪</span>
+                <span data-i18n="learn.listen">听一听</span>
+              </button>
+            </div>
+            <div class="panel-card learn-card">
+              <div class="learn-visual">
+                <button id="learnPictureBtn" class="picture-card picture-button" type="button">
+                  <img id="learnPicture" src="" alt="">
+                  <span class="sound-chip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8c1.5 1.2 1.5 6.8 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </span>
+                </button>
+                <p class="picture-help" data-i18n="learn.help">点图片听词语，点大字听读音。</p>
+              </div>
+              <div class="learn-copy">
+                <p id="learnPinyin" class="pinyin pinyin-big"></p>
+                <button id="learnGlyph" class="big-hanzi" type="button"><span id="learnGlyphText"></span></button>
+                <p id="learnWord" class="learn-word"></p>
+                <p id="learnMeaning" class="learn-meaning"></p>
+                <div class="learn-extra-actions">
+                  <button id="openDemoBtn" class="btn btn-ghost btn-compact" type="button" data-i18n="learn.demo">看笔顺</button>
+                  <button id="openPracticeBtn" class="btn btn-ghost btn-compact" type="button" data-i18n="learn.practice">写一写</button>
+                </div>
+                <button id="learnNextBtn" class="btn btn-primary btn-wide btn-arrow" type="button"><span data-i18n="learn.next">一起找一找</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 找一找 -->
+          <section id="quizPanel" class="lesson-panel panel-quiz" hidden>
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow" id="quizEyebrow"></p>
+                <h2 id="quizTitle" data-i18n="quiz.title">听一听，找一找</h2>
+                <p class="panel-subtitle" data-i18n="quiz.subtitle">听一听，选出对应的图片。</p>
+              </div>
+              <button id="quizAudioBtn" class="btn btn-listen" type="button">
+                <span class="btn-icon" aria-hidden="true">♪</span>
+                <span data-i18n="quiz.listenAgain">再听一次</span>
+              </button>
+            </div>
+            <div class="quiz-card panel-card">
+              <p id="quizPrompt" class="quiz-prompt" data-i18n="quiz.prompt">听一听，哪个是它？</p>
+              <div id="choiceGrid" class="choice-grid" role="group" aria-label="选择图片"></div>
+              <p id="quizFeedback" class="feedback" aria-live="assertive"></p>
+              <div class="quiz-actions">
+                <button id="quizNextBtn" class="btn btn-primary btn-arrow" type="button" hidden><span data-i18n="quiz.next">看看怎么写</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 看笔顺 -->
+          <section id="tracePanel" class="lesson-panel panel-trace" hidden>
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow" id="traceEyebrow"></p>
+                <h2 id="traceTitle" data-i18n="trace.title">看看怎么写</h2>
+                <p id="traceHint" class="panel-subtitle" data-i18n="trace.help">小笔顺，一笔一笔亮起来。</p>
+              </div>
+              <div class="trace-meta"><span id="traceChar" class="trace-char"></span><span id="tracePinyin" class="pinyin"></span></div>
+            </div>
+            <div class="trace-card panel-card">
+              <div class="tian-grid-wrap">
+                <div class="tian-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div id="strokeStage" class="stroke-stage" aria-label="笔顺演示区"></div>
+              </div>
+              <div class="trace-copy">
+                <p id="traceStrokes" class="trace-strokes"></p>
+                <p id="traceStatus" class="trace-status" aria-live="polite"></p>
+                <div class="demo-controls">
+                  <button id="demoPlayBtn" class="btn btn-primary btn-compact" type="button"><span id="demoPlayLabel" data-i18n="trace.play">开始演示</span></button>
+                  <button id="demoPauseBtn" class="btn btn-ghost btn-compact" type="button" hidden><span id="demoPauseLabel" data-i18n="trace.pause">暂停</span></button>
+                  <button id="demoSlowBtn" class="btn btn-ghost btn-compact btn-toggle" type="button" aria-pressed="false"><span id="demoSlowLabel" data-i18n="trace.slowOff">慢一点</span></button>
+                </div>
+                <p class="trace-tip" data-i18n="trace.help">小笔顺，一笔一笔亮起来。</p>
+                <button id="demoPracticeBtn" class="btn btn-primary btn-wide btn-arrow" type="button"><span data-i18n="trace.practice">我来写</span></button>
+                <button id="traceHomeBtn" class="btn btn-text btn-compact" type="button" data-i18n="map.home">回到首页</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 写一写 -->
+          <section id="practicePanel" class="lesson-panel panel-practice" hidden>
+            <div class="panel-head">
+              <div>
+                <p class="panel-eyebrow" id="practiceEyebrow"></p>
+                <h2 id="practiceTitle" data-i18n="practice.title">轮到你写啦</h2>
+                <p class="panel-subtitle" data-i18n="practice.help">照着淡淡的字影，在田字格里写一写。</p>
+              </div>
+              <div class="trace-meta"><span id="practiceChar" class="trace-char"></span><span id="practicePinyin" class="pinyin"></span></div>
+            </div>
+            <div class="practice-card panel-card">
+              <div class="practice-grid-wrap">
+                <div id="practiceGrid" class="practice-grid">
+                  <span id="traceGuide" class="trace-guide" aria-hidden="true"></span>
+                  <span class="grid-line grid-h" aria-hidden="true"></span>
+                  <span class="grid-line grid-v" aria-hidden="true"></span>
+                  <span class="grid-line grid-d1" aria-hidden="true"></span>
+                  <span class="grid-line grid-d2" aria-hidden="true"></span>
+                  <canvas id="writingCanvas" aria-label="田字格书写练习区"></canvas>
+                </div>
+                <p class="practice-tip" data-i18n="practice.tip">用手指或鼠标，一笔一笔写。</p>
+              </div>
+              <div class="practice-copy">
+                <button id="guideToggle" class="btn btn-ghost btn-toggle" type="button" aria-pressed="true"><span id="guideToggleLabel">淡字提示：开</span></button>
+                <div class="draw-actions">
+                  <button id="undoBtn" class="btn btn-ghost btn-compact" type="button" data-i18n="practice.undo">撤销</button>
+                  <button id="clearBtn" class="btn btn-ghost btn-compact" type="button" data-i18n="practice.clear">清空</button>
+                </div>
+                <button id="finishWritingBtn" class="btn btn-primary btn-wide" type="button" data-i18n="practice.finish">我写好了</button>
+                <p id="practiceHint" class="feedback" aria-live="polite"></p>
+                <div class="practice-links">
+                  <button id="practiceReplayBtn" class="btn btn-text btn-compact" type="button" data-i18n="practice.replay">再看笔顺</button>
+                  <button id="practiceCloseBtn" class="btn btn-text btn-compact" type="button" data-i18n="practice.close">关掉画板</button>
+                  <button id="practiceSkipBtn" class="btn btn-text btn-compact" type="button" data-i18n="practice.skip">先跳过书写，种下字芽</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ───────── 奖励 ───────── -->
+      <section id="rewardScreen" class="screen screen-reward" data-screen="reward" hidden>
+        <div class="reward-card">
+          <div class="mascot-wrap reward-mascot" id="rewardMascot" aria-hidden="true"></div>
+          <p class="eyebrow" data-i18n="reward.eyebrow">认识新字</p>
+          <h2 id="rewardTitle" data-i18n="reward.title">你的字芽准备好啦</h2>
+          <p id="rewardSubtitle" class="reward-subtitle" data-i18n="reward.subtitle">种下它，让小岛多一处绿色。</p>
+          <div class="reward-char-row">
+            <img id="rewardImage" class="reward-image" src="" alt="">
+            <div class="reward-char-copy">
+              <p id="rewardPinyin" class="pinyin pinyin-big"></p>
+              <p id="rewardChar" class="reward-char"></p>
+              <p id="rewardWord" class="reward-word"></p>
+            </div>
+          </div>
+          <button id="plantBtn" class="btn btn-primary btn-xl btn-arrow" type="button"><span data-i18n="reward.plant">种下字芽</span></button>
+          <div id="plantResult" class="plant-result" hidden>
+            <p id="plantResultTitle" class="plant-result-title"></p>
+            <p id="rewardNote" class="reward-note"></p>
+            <div id="rewardStamp" class="reward-stamp" hidden>
+              <span class="stamp-mark" aria-hidden="true">✦</span>
+              <span><strong data-i18n="reward.newStamp">获得新印章</strong><span id="badgeName"></span></span>
+            </div>
+            <p id="rewardProgress" class="reward-progress"></p>
+            <div class="reward-actions">
+              <button id="nextCharBtn" class="btn btn-primary btn-arrow" type="button"><span id="nextCharLabel">再学一个</span></button>
+              <button id="repeatCharBtn" class="btn btn-ghost" type="button" data-i18n="reward.again">再玩一次</button>
+              <button id="returnIslandBtn" class="btn btn-text" type="button" data-i18n="reward.returnIsland">回岛看看</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ───────── 我的字芽 ───────── -->
+    <div id="collectionModal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="collectionTitle">
+        <div class="modal-head">
+          <h2 id="collectionTitle" data-i18n="collection.title">我的字芽</h2>
+          <button id="closeCollectionBtn" class="btn btn-ghost btn-compact" type="button" data-i18n="collection.close">关闭</button>
+        </div>
+        <p id="collectionSummary" class="collection-summary"></p>
+        <div id="collectionGrid" class="collection-grid"></div>
+        <p id="collectionEmpty" class="collection-empty" hidden></p>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">请打开 JavaScript，和墨点一起认汉字。</div>
+    </noscript>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="vendor/hanzi-writer.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
